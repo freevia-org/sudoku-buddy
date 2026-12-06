@@ -16,6 +16,12 @@ concurrency:
 # The two macOS jobs cover iOS simulator tests and the unit/release checks.
 # This repo has one local MacMini runner, so GitHub queues them serially; they
 # remain independent and neither job waits for the other to pass first.
+# Quote the script path: the runner substitutes {0} unquoted by default, which
+# breaks any self-hosted runner whose work folder path contains a space.
+defaults:
+  run:
+    shell: bash -e "{0}"
+
 jobs:
   checks:
     name: Unit tests and unsigned release

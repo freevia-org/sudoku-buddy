@@ -11,6 +11,12 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+# Quote the script path: the runner substitutes {0} unquoted by default, which
+# breaks any self-hosted runner whose work folder path contains a space.
+defaults:
+  run:
+    shell: bash -e "{0}"
+
 jobs:
   # Job name "build" is the required status check on main; keep it.
   build:

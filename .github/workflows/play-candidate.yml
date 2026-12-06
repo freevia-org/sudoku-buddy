@@ -11,6 +11,12 @@ on:
 permissions:
   contents: read
 
+# Quote the script path: the runner substitutes {0} unquoted by default, which
+# breaks any self-hosted runner whose work folder path contains a space.
+defaults:
+  run:
+    shell: bash -e "{0}"
+
 jobs:
   candidate:
     runs-on: sudoku-buddy-i5-linux
