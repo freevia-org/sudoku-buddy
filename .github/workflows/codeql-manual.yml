@@ -9,6 +9,12 @@ permissions:
   packages: read
   security-events: write
 
+# Quote the script path: the runner substitutes {0} unquoted by default, which
+# breaks any self-hosted runner whose work folder path contains a space.
+defaults:
+  run:
+    shell: bash -e "{0}"
+
 jobs:
   analyze:
     name: Analyze (${{ matrix.language }})
