@@ -6,6 +6,8 @@ After import, use Read to inspect the recognized digits. Tap a square to correct
 
 The attached review-puzzle.png is synthetic and contains no private corpus image. Its transcription is review-puzzle.txt. It has a unique solution.
 
+The app includes a Share extension so Sudoku images can be sent to it from other apps. To try it: open review-puzzle.png in Photos, tap Share, choose Sudoku Buddy and tap Keep. Open Sudoku Buddy: it offers Read, Keep or Delete for the shared image, and Read uses the same recognition, correction and save flow as Choose a photo. The extension only accepts one image and stores it in the app's own App Group inbox; it has no other function.
+
 Optional Submit reading is shown for readings with review questions. Its consent form explains the photo, original reading and corrections. Submission is disabled until consent. Automatic submission is off by default and can be disabled in Settings. Settings > Submission receipts supports retry and deletion of each revision. Deleting local history does not delete uploaded revisions. The production service uses HTTPS; no reviewer account is needed.
 
 Report a bug or idea offers an explicit confirmation before opening an external GitHub draft; the user chooses whether to submit publicly. GitHub login is handled externally and is not needed for Sudoku features.
